@@ -1,0 +1,87 @@
+/* RelayWorkspace Design Language · shared foundation v2.1.0
+ * Derived from exactly matching V2 values; local vendored build asset.
+ * Product accents, font aliases and component tokens stay in each product.
+ */
+:root {
+  color-scheme: light dark;
+  --rf-canvas: #f5f4ef;
+  --rf-surface-1: #ffffff;
+  --rf-surface-2: #eceae2;
+  --rf-surface-3: #e2dfd5;
+  --rf-nav-bg: rgba(245, 244, 239, 0.88);
+  --rf-backdrop: rgba(14, 16, 20, 0.48);
+  --rf-grid-dot: rgba(20, 22, 25, 0.08);
+  --rf-dot-grid: radial-gradient(circle, var(--rf-grid-dot) 1px, transparent 1px);
+  --rf-reg-mark: rgba(20, 22, 25, 0.24);
+  --rf-ink: #141619;
+  --rf-ink-muted: #4b5058;
+  --rf-ink-subtle: #636973;
+  --rf-ink-faint: #8f95a0;
+  --rf-btn-bg: #141619;
+  --rf-btn-hover: #252931;
+  --rf-btn-ink: #f5f4ef;
+  --rf-border: #dcd9ce;
+  --rf-border-strong: #bdb8aa;
+  --rf-border-subtle: #e7e4da;
+  --rf-shadow-sm: 0 1px 0 rgba(20, 22, 25, 0.08);
+  --rf-shadow-card: 0 2px 0 #dcd9ce;
+  --rf-shadow-card-hover: 0 3px 0 #bdb8aa;
+  --rf-shadow-md: 0 8px 22px rgba(20, 22, 25, 0.08), 0 2px 0 rgba(20, 22, 25, 0.06);
+  --rf-shadow-lg: 0 20px 52px rgba(20, 22, 25, 0.16), 0 2px 0 rgba(20, 22, 25, 0.08);
+  --rf-success: #158057;
+  --rf-success-soft: #e3f5ec;
+  --rf-warning: #a8680e;
+  --rf-warning-soft: #fdf2dc;
+  --rf-danger: #c6363f;
+  --rf-danger-on: #ffffff;
+  --rf-danger-soft: #fdeced;
+  --rf-info: #4b57c4;
+  --rf-info-soft: #edefff;
+  --rf-header-h: 60px;
+  --rf-radius-xs: 3px;
+  --rf-radius-sm: 4px;
+  --rf-radius-md: 6px;
+  --rf-radius-lg: 10px;
+  --rf-radius-xl: 12px;
+  --rf-radius-pill: 999px;
+  --rf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rf-duration-fast: 150ms;
+  --rf-duration-base: 220ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rf-canvas: #0c0d10;
+    --rf-surface-1: #131519;
+    --rf-surface-2: #1b1e24;
+    --rf-surface-3: #242830;
+    --rf-nav-bg: rgba(12, 13, 16, 0.84);
+    --rf-backdrop: rgba(0, 0, 0, 0.68);
+    --rf-grid-dot: rgba(243, 243, 239, 0.068);
+    --rf-reg-mark: rgba(243, 243, 239, 0.24);
+    --rf-ink: #f3f3ef;
+    --rf-ink-muted: #b5bbc4;
+    --rf-ink-subtle: #8d94a0;
+    --rf-ink-faint: #646b77;
+    --rf-btn-bg: #f3f3ef;
+    --rf-btn-hover: #ffffff;
+    --rf-btn-ink: #0c0d10;
+    --rf-border: #252932;
+    --rf-border-strong: #3a404d;
+    --rf-border-subtle: #1d2027;
+    --rf-shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.45);
+    --rf-shadow-card: 0 2px 0 #1f232c;
+    --rf-shadow-card-hover: 0 3px 0 #343a47;
+    --rf-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.48), 0 2px 0 rgba(0, 0, 0, 0.36);
+    --rf-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.66);
+    --rf-success: #5cd69a;
+    --rf-success-soft: rgba(92, 214, 154, 0.14);
+    --rf-warning: #efb44c;
+    --rf-warning-soft: rgba(239, 180, 76, 0.14);
+    --rf-danger: #ff7a82;
+    --rf-danger-on: #20080a;
+    --rf-danger-soft: rgba(255, 122, 130, 0.14);
+    --rf-info: #9ba5ff;
+    --rf-info-soft: rgba(155, 165, 255, 0.14);
+  }
+}

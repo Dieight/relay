@@ -1,0 +1,198 @@
+@import url('./foundation.css');
+/* Shared foundation v2.1.0; product-local overrides follow. */
+/* ==========================================================================
+   RelayWorkspace Design Language v2 — Precision Studio Foundation
+   Site: relay.example.invalid (Relay) — Product Beacon: Relay Ember
+   ========================================================================== */
+
+:root {
+  /* Product Beacon Slot — Relay Ember (Light) */
+  --rf-accent: #d44714;
+  --rf-accent-rgb: 212, 71, 20;
+  --rf-accent-hover: #bc3c0e;
+  --rf-accent-ink: #b83c0f;
+  --rf-accent-on: #ffffff;
+  --rf-accent-soft: #fff0e6;
+  --rf-accent-soft-hover: #ffe2cf;
+  --rf-accent-tint: #fff7f1;
+  --rf-accent-border: #f2c6ac;
+  --rf-accent-ring: rgba(212, 71, 20, 0.25);
+
+  /* Unified Precision Typography */
+  --rf-font-display:
+    Space, Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI',
+    'Noto Sans SC', sans-serif;
+  --rf-font-sans:
+    Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI',
+    'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --rf-font-mono:
+    'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, ui-monospace, monospace;
+
+  /* Relay Component Surfaces — Light */
+  --rl-bg: var(--rf-surface-1);
+  --rl-side-bg: #faf9f5;
+  --rl-hover: #efede6;
+  --rl-track: #e2dfd5;
+  --rl-btn-dark-bg: #141619;
+  --rl-btn-dark-hover: #252931;
+  --rl-btn-dark-ink: #f5f4ef;
+  --rl-demo-bg: #141619;
+  --rl-demo-ink: #f5f4ef;
+  --rl-demo-muted: #aeb4be;
+  --rl-demo-select: #2b2f38;
+  --rl-toast-bg: #141619;
+  --rl-toast-ink: #f5f4ef;
+  --rl-code-bg: #141619;
+  --rl-code-ink: #f3f3ef;
+  --rl-selection-bg: #ffd9c4;
+  --rl-selection-ink: #5e2206;
+  --rl-scroll-thumb: #bdb8aa;
+
+  /* Status & Priority — Light */
+  --rl-ready-bg: #eceae2;
+  --rl-ready-ink: #4b5058;
+  --rl-active-bg: var(--rf-info-soft);
+  --rl-active-ink: #434eb8;
+  --rl-blocked-bg: var(--rf-danger-soft);
+  --rl-blocked-ink: var(--rf-danger);
+  --rl-handoff-bg: var(--rf-accent-soft);
+  --rl-handoff-ink: var(--rf-accent-ink);
+  --rl-review-bg: var(--rl-tone-1-bg);
+  --rl-review-ink: var(--rl-tone-1-ink);
+  --rl-done-bg: var(--rf-success-soft);
+  --rl-done-ink: var(--rf-success);
+  --rl-prio-high: #d4473a;
+  --rl-prio-normal: #c07b12;
+  --rl-prio-low: #7d8591;
+
+  /* Handoff / Block / Warn Callouts — Light */
+  --rl-handoff-card-bg: #fff8f3;
+  --rl-handoff-card-border: #f2d4c2;
+  --rl-handoff-card-head: #ead7cb;
+  --rl-handoff-card-title: #7c472c;
+  --rl-handoff-card-body: #594b44;
+  --rl-block-card-bg: #fdf0ef;
+  --rl-block-card-ink: #b2383e;
+  --rl-block-card-body: #854245;
+  --rl-warn-bg: #fdf3e4;
+  --rl-warn-ink: #8f531d;
+
+  /* Project Tones — Light */
+  --rl-tone-0-ink: #c64615;
+  --rl-tone-0-bg: #ffefe5;
+  --rl-tone-1-ink: #5547bd;
+  --rl-tone-1-bg: #efecff;
+  --rl-tone-2-ink: #256bb0;
+  --rl-tone-2-bg: #e6f1fe;
+  --rl-tone-3-ink: #158057;
+  --rl-tone-3-bg: #e3f5ec;
+  --rl-tone-4-ink: #5a606c;
+  --rl-tone-4-bg: #ecebe5;
+  --rl-tone-5-ink: #b03f74;
+  --rl-tone-5-bg: #fcecf4;
+
+  /* Login Art Stage — Light */
+  --rl-art-bg:
+    radial-gradient(ellipse 75% 73% at 33% 20%, #fffaf4, transparent),
+    linear-gradient(158deg, #f9f0e6, #f5e5d5 60%, #f1d4be);
+  --rl-art-dot: rgba(154, 100, 56, 0.18);
+  --rl-art-reg: rgba(164, 108, 72, 0.48);
+  --rl-art-stack-1: #fff9f2;
+  --rl-art-stack-2: #f8d8c1;
+  --rl-art-stack-border: #e5c6aa;
+  --rl-art-packet-bg: #fffdf9;
+  --rl-art-packet-border: #f6d0b4;
+  --rl-art-caption: #8a5e44;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Product Beacon Slot — Relay Ember (Dark) */
+    --rf-accent: #f26835;
+    --rf-accent-rgb: 242, 104, 53;
+    --rf-accent-hover: #ff7e4d;
+    --rf-accent-ink: #ff9468;
+    --rf-accent-on: #140a06;
+    --rf-accent-soft: rgba(242, 104, 53, 0.16);
+    --rf-accent-soft-hover: rgba(242, 104, 53, 0.24);
+    --rf-accent-tint: rgba(242, 104, 53, 0.1);
+    --rf-accent-border: rgba(255, 148, 104, 0.34);
+    --rf-accent-ring: rgba(242, 104, 53, 0.38);
+
+    /* Relay Component Surfaces — Dark */
+    --rl-bg: var(--rf-surface-1);
+    --rl-side-bg: #101216;
+    --rl-hover: #1e2128;
+    --rl-track: #262b33;
+    --rl-btn-dark-bg: #f3f3ef;
+    --rl-btn-dark-hover: #ffffff;
+    --rl-btn-dark-ink: #0c0d10;
+    --rl-demo-bg: #16181e;
+    --rl-demo-ink: #f3f3ef;
+    --rl-demo-muted: #9aa1ad;
+    --rl-demo-select: #2a2f38;
+    --rl-toast-bg: #23272f;
+    --rl-toast-ink: #f3f3ef;
+    --rl-code-bg: #0f1115;
+    --rl-code-ink: #f3f3ef;
+    --rl-selection-bg: rgba(242, 104, 53, 0.34);
+    --rl-selection-ink: #fff4ee;
+    --rl-scroll-thumb: #3a404d;
+
+    /* Status & Priority — Dark */
+    --rl-ready-bg: #20242b;
+    --rl-ready-ink: #b5bbc4;
+    --rl-active-bg: var(--rf-info-soft);
+    --rl-active-ink: #a5aeff;
+    --rl-blocked-bg: var(--rf-danger-soft);
+    --rl-blocked-ink: #ff8c93;
+    --rl-handoff-bg: var(--rf-accent-soft);
+    --rl-handoff-ink: #ff9c73;
+    --rl-review-bg: var(--rl-tone-1-bg);
+    --rl-review-ink: var(--rl-tone-1-ink);
+    --rl-done-bg: var(--rf-success-soft);
+    --rl-done-ink: #64dea2;
+    --rl-prio-high: #ff7a70;
+    --rl-prio-normal: #f0b44c;
+    --rl-prio-low: #8d94a0;
+
+    /* Handoff / Block / Warn Callouts — Dark */
+    --rl-handoff-card-bg: rgba(242, 104, 53, 0.1);
+    --rl-handoff-card-border: rgba(255, 148, 104, 0.28);
+    --rl-handoff-card-head: rgba(255, 148, 104, 0.18);
+    --rl-handoff-card-title: #ffaa85;
+    --rl-handoff-card-body: #d6c5bc;
+    --rl-block-card-bg: rgba(255, 122, 130, 0.12);
+    --rl-block-card-ink: #ff949a;
+    --rl-block-card-body: #dfbfc2;
+    --rl-warn-bg: rgba(239, 180, 76, 0.12);
+    --rl-warn-ink: #f3c46b;
+
+    /* Project Tones — Dark */
+    --rl-tone-0-ink: #ff9468;
+    --rl-tone-0-bg: rgba(242, 104, 53, 0.18);
+    --rl-tone-1-ink: #b2a3ff;
+    --rl-tone-1-bg: rgba(130, 114, 232, 0.18);
+    --rl-tone-2-ink: #7bb9f7;
+    --rl-tone-2-bg: rgba(66, 145, 224, 0.18);
+    --rl-tone-3-ink: #64dea2;
+    --rl-tone-3-bg: rgba(92, 214, 154, 0.16);
+    --rl-tone-4-ink: #b5bbc4;
+    --rl-tone-4-bg: rgba(181, 187, 196, 0.14);
+    --rl-tone-5-ink: #f08ab7;
+    --rl-tone-5-bg: rgba(214, 98, 150, 0.18);
+
+    /* Login Art Stage — Dark */
+    --rl-art-bg:
+      radial-gradient(ellipse 75% 73% at 33% 20%, rgba(242, 104, 53, 0.14), transparent),
+      linear-gradient(158deg, #16181e, #131519 60%, #1c1614);
+    --rl-art-dot: rgba(255, 160, 118, 0.14);
+    --rl-art-reg: rgba(255, 160, 118, 0.36);
+    --rl-art-stack-1: #1c1f24;
+    --rl-art-stack-2: #241c18;
+    --rl-art-stack-border: #382e28;
+    --rl-art-packet-bg: #1c1f24;
+    --rl-art-packet-border: rgba(255, 148, 104, 0.34);
+    --rl-art-caption: #b89886;
+  }
+}
