@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { spawn } from 'node:child_process'
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, realpathSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -46,7 +46,8 @@ test(
   'maintenance handoff exercise runs actual guarded cmd shims with JSON stdin against an isolated Worker',
   { skip: process.platform !== 'win32', timeout: 120000 },
   async t => {
-    const root = mkdtempSync(join(tmpdir(), 'relay-live-cli-fixture-'))
+    // Windows runners may expose TEMP through an 8.3 alias. Use the canonical directory throughout.
+    const root = realpathSync.native(mkdtempSync(join(tmpdir(), 'relay-live-cli-fixture-')))
     t.after(() => rmSync(root, { recursive: true, force: true }))
     const f = await fixture()
     t.after(() => f.mf.dispose())
@@ -99,7 +100,7 @@ globalThis.fetch=(input,init)=>{
       [
         '--input-type=module',
         '-e',
-        `import{exercise}from${JSON.stringify(checker)};import{read}from${JSON.stringify(vault)};import{execFileSync}from'node:child_process';import{join}from'node:path';import assert from'node:assert/strict';for(const id of ['codex','agy'])assert.equal(execFileSync('where.exe',[id+'-task.cmd'],{encoding:'utf8',cwd:process.env.USERPROFILE}).trim().split(/\\r?\\n/)[0].toLowerCase(),join(process.env.USERPROFILE,id+'-task.cmd').toLowerCase());const result=await exercise(read('admin'));console.log('FIXTURE_RESULT '+JSON.stringify(result))`,
+        `import{exercise}from${JSON.stringify(checker)};import{read}from${JSON.stringify(vault)};import{execFileSync}from'node:child_process';import{join}from'node:path';import{realpathSync}from'node:fs';import assert from'node:assert/strict';for(const id of ['codex','agy']){const found=execFileSync('where.exe',[id+'-task.cmd'],{encoding:'utf8',cwd:process.env.USERPROFILE}).trim().split(/\\r?\\n/)[0];assert.equal(realpathSync.native(found).toLowerCase(),realpathSync.native(join(process.env.USERPROFILE,id+'-task.cmd')).toLowerCase());}const result=await exercise(read('admin'));console.log('FIXTURE_RESULT '+JSON.stringify(result))`,
       ],
       env,
     )

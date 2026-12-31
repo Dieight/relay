@@ -280,10 +280,10 @@ function agyFixture(root) {
   return { db, home, put, verify: (target, id, dir) => verifyProvider(target, id, dir, home) }
 }
 function fakeAgy(id, log) {
-  return (_exe, args, options) => {
+  return (exe, args, options) => {
     assert.ok(args.includes('--no-server'))
     assert.ok(!args.includes('--server'))
-    log.push({ args: args.slice(), cwd: options.cwd })
+    log.push({ exe, args: args.slice(), cwd: options.cwd })
     const child = new EventEmitter()
     child.pid = 42
     child.exitCode = null
@@ -320,6 +320,15 @@ test('AGY stopped shared service and unrelated active shared conversation do not
     id = randomUUID(),
     epoch = random(),
     log = []
+  // The provider process is mocked even outside Windows. Supply a synthetic
+  // app-data root so actual binary path resolution remains exercised without
+  // depending on the host having the Windows environment variable.
+  const priorAppData = process.env.LOCALAPPDATA
+  process.env.LOCALAPPDATA = join(root, 'appdata-fixture')
+  t.after(() => {
+    if (priorAppData === undefined) delete process.env.LOCALAPPDATA
+    else process.env.LOCALAPPDATA = priorAppData
+  })
   try {
     const original = cp.spawnSync
     let sharedStatus = 'Status: stopped\n',
@@ -339,6 +348,7 @@ test('AGY stopped shared service and unrelated active shared conversation do not
     const runtime = { spawn: fakeAgy(id, log), verify: f.verify }
     const first = await invoke(job(epoch), root, new AbortController().signal, async () => true, runtime)
     assert.equal(first.ok, true)
+    assert.equal(log[0].exe, join(root, 'appdata-fixture', 'agy', 'bin', 'agy.exe'))
     const cwd = records(root)[0].dir
     f.put(id, cwd)
     sharedStatus = 'Status: running\nActive turns: 1\n'
